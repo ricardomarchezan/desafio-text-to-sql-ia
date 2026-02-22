@@ -1,0 +1,15 @@
+# Pastas de ambiente e dependências 
+backend/venv/
+backend/__pycache__/
+frontend/node_modules/
+frontend/.next/
+
+# Arquivos de segurança e chaves de API 
+backend/.env
+frontend/.env
+frontend/.env.local
+
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
