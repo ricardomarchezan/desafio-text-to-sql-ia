@@ -32,7 +32,7 @@ def executar_consulta_segura(query: str) -> list[dict]:
     try:
         conn = sqlite3.connect(DB_PATH)
         # O row_factory transforma o resultado (que vem como tupla) em um formato de dicionário
-        # Isso será crucial para o FastAPI converter para JSON facilmente depois
+        # Facilita a conversao para JSON
         conn.row_factory = sqlite3.Row 
         cursor = conn.cursor()
         

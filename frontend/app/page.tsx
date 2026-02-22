@@ -18,7 +18,7 @@ export default function Home() {
   const [mensagens, setMensagens] = useState<Mensagem[]>([]);
   const [carregando, setCarregando] = useState(false);
 
-  // Função que envia a pergunta para o nosso Backend (FastAPI)
+  // Função que envia a pergunta para o Backend (FastAPI)
   const enviarPergunta = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!pergunta.trim()) return;

@@ -17,7 +17,7 @@ app = FastAPI(
 # 2. Configuração de CORS (Cross-Origin Resource Sharing)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # Em produção, colocaríamos a URL exata do Frontend (ex: http://localhost:3000)
+    allow_origins=["*"], 
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -59,7 +59,7 @@ async def fazer_pergunta(request: PerguntaRequest):
         )
 
     except ValueError as ve:
-        # Captura nossos erros de segurança e validação
+        # Captura erros de segurança e validação
         raise HTTPException(status_code=400, detail=str(ve))
     except Exception as e:
         # Captura erros gerais (banco fora do ar, falha na API do Google, etc)

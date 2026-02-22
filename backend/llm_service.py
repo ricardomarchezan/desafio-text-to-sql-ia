@@ -3,7 +3,7 @@ import json
 import google.generativeai as genai
 from dotenv import load_dotenv
 
-# Carrega as variáveis de ambiente (onde está a nossa chave da API)
+# Carrega as variáveis de ambiente
 load_dotenv()
 
 # 1. Configuração da API do Google
@@ -13,7 +13,7 @@ if not api_key:
 
 genai.configure(api_key=api_key)
 
-# 2. O Prompt de Sistema (A Engenharia de Prompt)
+# 2. O Prompt de Sistema
 SYSTEM_PROMPT = """
 Você é um Analista de Dados Sênior e especialista em banco de dados SQLite.
 Sua tarefa é converter perguntas de negócios em linguagem natural para consultas SQL válidas.
@@ -46,7 +46,7 @@ def gerar_sql_com_gemini(pergunta_usuario: str) -> dict:
     """
     try:
         # 3. Configuração do Modelo
-        # Usamos o modelo flash por ser mais rápido e ideal para tarefas diretas como text-to-SQL
+        
         model = genai.GenerativeModel(
             model_name="gemini-3-flash-preview",
             system_instruction=SYSTEM_PROMPT,

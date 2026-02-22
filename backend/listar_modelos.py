@@ -2,7 +2,7 @@ import os
 import google.generativeai as genai
 from dotenv import load_dotenv
 
-# 1. Carrega a chave exata que a empresa te mandou no .env
+# 1. Carrega a chave no .env
 load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
 
